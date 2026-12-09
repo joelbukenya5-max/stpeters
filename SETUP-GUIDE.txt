@@ -1,0 +1,22 @@
+GOOGLE SHEET SETUP (do once, about 10 minutes, needs internet)
+
+1. Go to sheets.google.com with the school's Google account. Create a blank spreadsheet. Name it "St Peters Applications".
+2. Menu: Extensions > Apps Script.
+3. Delete the code shown. Open google-apps-script.gs from this folder in Notepad, copy everything, paste it into Apps Script.
+4. Change SECRET to your own secret word (any text). Click Save.
+5. Click Deploy > New deployment. Click the gear icon > "Web app".
+   - Execute as: Me
+   - Who has access: Anyone
+   Click Deploy. Allow the permissions it asks for (Advanced > Go to project).
+6. Copy the "Web app URL" (ends with /exec).
+7. Open config.js in Notepad:
+   - SHEET_URL  = the web app URL (inside the quotes)
+   - FORM_KEY   = the same secret word you chose in step 4
+   - STAFF_SHEET_LINK = the normal link of your Google Sheet (from the browser address bar)
+   Save.
+8. Open index.html, fill the apply form with test data, press Submit. A new row should appear in the Sheet within a few seconds.
+9. IT person downloads Excel: in the Sheet, File > Download > Microsoft Excel (.xlsx).
+10. Printing forms: File > Download > CSV, then open the Staff page (PIN in config.js), choose the CSV file, and press "Print form" beside a learner.
+
+If you change google-apps-script.gs later, use Deploy > Manage deployments > edit > New version.
+Then upload all files (including config.js) to GitHub.
